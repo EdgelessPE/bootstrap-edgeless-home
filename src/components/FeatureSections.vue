@@ -6,7 +6,6 @@
         <div class="py-md-5">
           <div class="container py-md-3">
             <h2 class="h2 text-center mb-5 section-title mt-4">谁说PE只能满足维护？</h2>
-            <div class="section-divider"></div>
             <div class="row align-items-center">
               <div class="col-md-6 mb-4">
                 <h4 class="mb-4 h4 section-subtitle h-auto">{{ introSection.title }}</h4>
@@ -52,7 +51,11 @@
             <h3 class="h3 mb-4 section-subtitle">{{ coreSection.title }}</h3>
             <div class="feature-list">
               <p v-for="(text, i) in coreSection.texts" :key="i" class="mb-3 feature-item">
-                <i class="fas fa-check-circle text-primary me-2"></i>{{ text }}
+                <i
+                  class="fas fa-check me-2 shrink-0 text-sm text-[var(--text-secondary)]"
+                  aria-hidden="true"
+                ></i>
+                {{ text }}
               </p>
             </div>
             <div id="plugin"></div>
@@ -65,7 +68,6 @@
       <!-- Section 3: 强大的插件包 -->
       <section class="section-block">
         <h3 class="h3 text-center mb-5 section-title">{{ pluginSection.title }}</h3>
-        <div class="section-divider"></div>
         <div class="row align-items-center">
           <div class="col-lg-6 col-md-12 px-4">
             <div v-for="(feature, index) in pluginFeatures" :key="index" class="feature-card mb-4">
@@ -100,7 +102,6 @@
       <!-- Section 4: 优雅的主题包 -->
       <section class="section-block">
         <h3 class="h3 text-center mb-5 section-title">{{ themeSection.title }}</h3>
-        <div class="section-divider"></div>
         <div class="row align-items-center">
           <div class="col-md-6 mb-4">
             <div class="image-wrapper">
@@ -134,7 +135,6 @@
       <!-- Section 5: 酣畅淋漓 分秒必争 -->
       <section class="section-block">
         <h3 class="h3 text-center mb-5 section-title">{{ performanceSection.title }}</h3>
-        <div class="section-divider"></div>
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <div
@@ -289,14 +289,6 @@ const performanceFeatures = [
   color: var(--text-secondary);
 }
 
-.section-divider {
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--primary-lighter));
-  border-radius: 2px;
-  margin: 0 auto 2rem;
-}
-
 .section-divider-hr {
   border: none;
   height: 1px;
@@ -388,10 +380,6 @@ const performanceFeatures = [
   color: var(--text-body);
   font-size: 1rem;
   margin: 0;
-}
-
-.text-primary {
-  color: var(--primary-color) !important;
 }
 
 @media (max-width: 768px) {

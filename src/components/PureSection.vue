@@ -1,7 +1,6 @@
 <template>
   <section class="pure-section">
     <h2 class="my-5 h2 text-center section-title">不仅仅是纯净</h2>
-    <div class="section-divider"></div>
     <div class="row features-small mb-5 mt-3 align-items-stretch">
       <div class="col-md-4">
         <div class="content-card h-100">
@@ -15,9 +14,10 @@
             :key="index"
             class="feature-row mb-4"
           >
-            <div class="feature-icon">
-              <i class="fas fa-check-circle fa-lg"></i>
-            </div>
+            <i
+              class="fas fa-check mt-1 shrink-0 text-sm text-[var(--text-secondary)]"
+              aria-hidden="true"
+            ></i>
             <div class="feature-info">
               <h6 class="feature-title">{{ feature.title }}</h6>
               <p class="grey-text" v-html="feature.description"></p>
@@ -50,9 +50,10 @@
             :key="index"
             class="feature-row mb-4"
           >
-            <div class="feature-icon">
-              <i class="fas fa-check-circle fa-lg"></i>
-            </div>
+            <i
+              class="fas fa-check mt-1 shrink-0 text-sm text-[var(--text-secondary)]"
+              aria-hidden="true"
+            ></i>
             <div class="feature-info">
               <h6 class="feature-title">{{ feature.title }}</h6>
               <p class="grey-text" v-html="feature.description"></p>
@@ -112,14 +113,6 @@ const openSourceSection = {
   margin-bottom: 0.5rem;
 }
 
-.section-divider {
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--primary-lighter));
-  border-radius: 2px;
-  margin: 0 auto 2.5rem;
-}
-
 .content-card {
   background: var(--white);
   border-radius: 1rem;
@@ -146,12 +139,6 @@ const openSourceSection = {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-}
-
-.feature-icon {
-  flex-shrink: 0;
-  color: var(--primary-color);
-  margin-top: 0.25rem;
 }
 
 .feature-info {

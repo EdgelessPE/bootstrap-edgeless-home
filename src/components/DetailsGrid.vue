@@ -1,7 +1,6 @@
 <template>
   <section class="details-section">
     <h3 class="my-5 h3 text-center section-title">打动你的更多细节</h3>
-    <div class="section-divider"></div>
     <div
       v-for="(row, rowIndex) in features"
       :key="rowIndex"
@@ -10,7 +9,7 @@
     >
       <div v-for="(feature, index) in row" :key="index" class="col-xl-3 col-lg-6 col-md-6">
         <div class="detail-card">
-          <div class="detail-icon">
+          <div class="detail-icon bg-[var(--bg-lighter)] text-[var(--primary-color)]">
             <i :class="[feature.icon]" aria-hidden="true"></i>
           </div>
           <div class="detail-content">
@@ -120,14 +119,6 @@ const features = [
   color: var(--bg-dark-start);
 }
 
-.section-divider {
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--primary-lighter));
-  border-radius: 2px;
-  margin: 0 auto 2.5rem;
-}
-
 .detail-card {
   background: var(--white);
   border-radius: 0.75rem;
@@ -152,7 +143,6 @@ const features = [
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-lighter));
   border-radius: 0.75rem;
   margin-bottom: 1rem;
   flex-shrink: 0;
@@ -160,7 +150,6 @@ const features = [
 
 .detail-icon i {
   font-size: 1.25rem;
-  color: var(--white);
 }
 
 .detail-content {

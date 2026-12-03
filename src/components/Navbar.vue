@@ -90,33 +90,42 @@ onUnmounted(() => {
 }
 
 .nav-link {
+  position: relative;
+  isolation: isolate;
   color: var(--white-9);
   font-weight: 500;
   font-size: 0.95rem;
   padding: 0.5rem 1rem !important;
-  position: relative;
-  transition: color 0.3s ease;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease;
 }
 
-.nav-link::after {
+.nav-link::before {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--primary-light), var(--primary-lighter));
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
-  border-radius: 1px;
+  inset: 0.375rem 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--white-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover::before,
+.nav-link:focus-visible::before {
+  opacity: 1;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
   color: var(--white);
 }
 
-.nav-link:hover::after {
-  width: 60%;
+.nav-link:focus-visible {
+  outline: 2px solid var(--white-7);
+  outline-offset: -2px;
+  box-shadow: none;
 }
 
 .brand-text {
@@ -144,10 +153,6 @@ onUnmounted(() => {
     padding: 1rem;
     border-radius: 0 0 0.75rem 0.75rem;
     margin-top: 0.5rem;
-  }
-
-  .nav-link::after {
-    display: none;
   }
 }
 </style>
