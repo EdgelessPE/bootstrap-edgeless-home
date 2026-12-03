@@ -1,5 +1,9 @@
 # Astro Starter Kit: Minimal
 
+## 开发环境
+
+使用 Node.js 24 和 pnpm 11。在项目根目录运行 `nvm use` 或 `fnm use`，即可按 `.nvmrc` 切换 Node.js 版本。pnpm 的确切版本由 `package.json` 指定。使用 Corepack 时，可直接运行 `corepack pnpm install`。
+
 ## 性能优化与部署
 
 首页的 Bootstrap 样式及 Carousel、Collapse 脚本随项目构建，正文使用系统字体。品牌字体与首张轮播图预加载，下方图片使用原生懒加载。纯展示组件只输出 HTML；交互组件保留 Vue hydration。
